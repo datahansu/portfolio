@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>분석가 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: 면접관이 2분 안에 읽는 순서대로. 고정 헤더(누구·연락) → 30초 요약 → 역량↔근거 → 사례(결론 먼저) → 도구↔쓴 곳 → 이력 → 연락. 숫자는 Space Grotesk, 본문은 Noto Sans KR */
+:root{
+  --bg:#F6F7F5; --card:#FFFFFF; --ink:#141816; --soft:#525A56; --faint:#848B87; --rule:#DCE0DD;
+  --acc:#0E6B57; --acc-soft:#E3F0EC; --hl:#FFF0B3; --ph:#FFE7A1; --ph-line:#C99A00;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --num:'Space Grotesk','Noto Sans KR',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1211; --card:#161A19; --ink:#E9EDEB; --soft:#A6AEAA; --faint:#7B837F; --rule:#2A302D;
+  --acc:#5CCFB0; --acc-soft:#173029; --hl:#3A3312; --ph:#3D3313; --ph-line:#C9A23A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1211; --card:#161A19; --ink:#E9EDEB; --soft:#A6AEAA; --faint:#7B837F; --rule:#2A302D;
+  --acc:#5CCFB0; --acc-soft:#173029; --hl:#3A3312; --ph:#3D3313; --ph-line:#C9A23A; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+mark.ph{background:var(--ph);box-shadow:inset 0 -2px 0 var(--ph-line);color:inherit;padding:0 2px;border-radius:2px}
+body.clean mark.ph{background:none;box-shadow:none;padding:0}
+
+/* 고정 헤더 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:14px 24px;padding-block:12px;flex-wrap:wrap}
+.who{font-weight:900;font-size:15px;letter-spacing:-.01em;margin-right:auto;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.who span{font-weight:500;font-size:13px;color:var(--soft)}
+.top nav{display:flex;gap:18px;font-size:13.5px}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+.quick{display:flex;gap:8px}
+.qb{font-family:var(--sans);font-size:13px;font-weight:700;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.qb:hover{border-color:var(--ink)}
+.qb.solid{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+main{display:flex;flex-direction:column;gap:clamp(72px,10vw,120px);padding-block:clamp(40px,6vw,72px) 40px}
+
+/* 히어로 */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.eye{font-family:var(--num);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--acc);display:flex;align-items:center;gap:8px;text-transform:uppercase}
+.eye i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.name{font-size:clamp(48px,8.5vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1.02;margin:14px 0 0}
+.en{font-family:var(--num);font-size:17px;color:var(--faint);margin:10px 0 0;font-weight:500}
+.motto{font-size:clamp(22px,2.8vw,30px);font-weight:700;line-height:1.45;letter-spacing:-.025em;margin:26px 0 0;max-width:20em;text-wrap:balance}
+.field{font-size:15px;font-weight:700;color:var(--acc);margin:20px 0 0}
+.intro{font-size:15.5px;color:var(--soft);margin:10px 0 0;max-width:36em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:calc(-1 * clamp(36px,5vw,72px))}
+.stats div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px}
+.stats b{display:block;font-family:var(--num);font-size:clamp(28px,3.2vw,36px);line-height:1.2;color:var(--acc);font-weight:700;letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--soft)}
+.facts{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-size:13.5px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:4px 12px;color:var(--soft)}
+.facts b{color:var(--ink);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.cta a{font-size:14.5px;padding:11px 18px}
+
+.ov{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:22px;box-shadow:0 30px 60px -44px color-mix(in srgb,var(--ink) 45%,transparent)}
+.ov-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px}
+.ov-h b{font-size:13px;letter-spacing:.06em;color:var(--acc)}
+.ov-h span{font-size:12.5px;color:var(--faint)}
+.ov ol{list-style:none;margin:0;padding:0}
+.ov li + li{border-top:1px solid var(--rule)}
+.ov a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;border-radius:10px;text-decoration:none}
+.ov a:hover{background:var(--bg)}
+.ov .t small{display:block;font-size:12px;color:var(--soft)}
+.ov .t b{display:block;font-size:15.5px;line-height:1.4}
+.ov .r{font-family:var(--num);font-weight:700;color:var(--ind-c);font-size:15px;text-align:right;max-width:9em}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ind{--ind:#0E6B57;--ind-c:var(--ind)}
+.ind-game{--ind:#6D28D9}.ind-food{--ind:#0E7A5F}.ind-retail{--ind:#C2410C}.ind-it{--ind:#2B4FD8}.ind-fin{--ind:#1E3A8A}.ind-public{--ind:#0F5E9C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ind{--ind-c:color-mix(in srgb,var(--ind) 55%,#fff)}}
+:root[data-theme="dark"] .ind{--ind-c:color-mix(in srgb,var(--ind) 55%,#fff)}
+.ind{--ind-soft:color-mix(in srgb,var(--ind-c) 12%,var(--card))}
+.idot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--ind-soft);color:var(--ind-c)}
+.idot .ic{width:20px;height:20px}
+.ibadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ind-c);background:var(--ind-soft);border-radius:999px;padding:3px 10px 3px 7px}
+.ibadge .ic{width:15px;height:15px}
+.case{position:relative;overflow:hidden}
+.case .big-ic{position:absolute;right:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);width:clamp(56px,8vw,88px);height:clamp(56px,8vw,88px);color:var(--ind-c);opacity:.14;stroke-width:1.3;pointer-events:none}
+.case h3{padding-right:clamp(60px,9vw,100px)}
+
+/* 섹션 머리 */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.sh h2{font-size:clamp(26px,3.2vw,34px);font-weight:900;letter-spacing:-.035em;margin:0;line-height:1.2}
+.sh p{grid-column:1 / -1;margin:6px 0 0;font-size:14.5px;color:var(--soft)}
+.sh span{display:none}
+section{scroll-margin-top:84px}
+
+/* 역량 ↔ 근거 */
+.claims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.claim{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--rule)}
+.claim .no{font-family:var(--num);font-size:13px;font-weight:700;color:var(--acc)}
+.claim h3{font-size:20px;font-weight:900;line-height:1.4;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.claim p{margin:0;font-size:15px;color:var(--soft)}
+.ev{margin-top:auto;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:14px;text-decoration:none;display:block}
+.ev:hover{border-color:var(--acc)}
+.ev small{display:block;font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.04em}
+
+/* 사례 */
+.case{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:26px;scroll-margin-top:84px}
+.case + .case{margin-top:24px}
+.case-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:var(--soft)}
+.case-top .no{font-family:var(--num);font-weight:700;color:var(--ink)}
+.tag{font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:3px 10px}
+.case h3{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.035em;line-height:1.3;margin:8px 0 0;text-wrap:balance}
+.tldr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;background:var(--hl);border-radius:12px;padding:14px 18px;margin:0}
+.tldr b{font-size:12px;font-weight:900;letter-spacing:.08em}
+.tldr span{font-size:16.5px;font-weight:700;line-height:1.6}
+.fig{margin:0;align-self:center;width:100%;max-width:720px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13px;color:#525A56;margin-top:8px;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.step{padding:20px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;min-width:0}
+.step:first-child{border-left:0}
+.step i{font-style:normal;font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--faint)}
+.step p{margin:0;font-size:14.5px;line-height:1.65}
+.step.res{background:var(--acc-soft)}
+.step.res i{color:var(--acc)}
+.step.res strong{font-family:var(--num);font-size:30px;line-height:1.1;color:var(--acc);letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.blk h4{font-size:13px;font-weight:900;letter-spacing:.04em;margin:0 0 10px;color:var(--soft)}
+.dec{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dec li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:14px;padding:11px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.dec li b{font-weight:700}
+.dec li span{color:var(--soft)}
+.lim{margin:0;padding-left:18px;font-size:14.5px;color:var(--soft)}
+.lim li{margin-bottom:6px}
+.role{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:center;border-top:1px solid var(--rule);padding-top:20px}
+.role p{margin:0;font-size:15.5px}
+.role p b{font-weight:900}
+.bar{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--soft)}
+.bar .tr{height:10px;border-radius:5px;background:var(--rule);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.bar .tr.unk i{background:repeating-linear-gradient(45deg,var(--faint) 0 4px,transparent 4px 8px)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{font-size:13.5px}
+
+/* 도구 */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tg{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:6px 20px 10px}
+.tg h3{font-size:13px;font-weight:900;letter-spacing:.04em;color:var(--acc);margin:12px 0 2px}
+.tg .tool:last-child{border-bottom:0}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.tool b{font-size:16.5px}
+.tool small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.used{display:flex;gap:6px}
+.used a{font-family:var(--num);font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:1px 7px}
+
+/* 이력 */
+.rec{list-style:none;margin:0;padding:0}
+.rec li{display:grid;grid-template-columns:170px 80px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.rec time{font-family:var(--num);font-size:14px;color:var(--soft)}
+.kind{font-size:12px;font-weight:700;color:var(--acc)}
+.rec b{font-size:16.5px}
+.rec .org{font-size:14px;color:var(--soft)}
+.rec p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+
+/* 연락 */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.mail{font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.mail-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.talk h4{font-size:13px;font-weight:900;color:var(--soft);margin:0 0 10px;letter-spacing:.04em}
+.talk ul{margin:0;padding-left:18px;font-size:15px}
+.talk li{margin-bottom:8px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--rule);padding-block:18px 40px;font-size:12.5px;color:var(--faint);font-family:var(--num)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);font-size:13px;font-weight:700;border-radius:999px;padding:9px 18px;z-index:20}
+.phbtn{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;font-size:12.5px}
+
+@media (max-width:900px){
+  .hero,.two,.contact{grid-template-columns:minmax(0,1fr)}
+  .claims{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(3){border-left:0}
+  .step:nth-child(n+3){border-top:1px solid var(--rule)}
+  .tools{grid-template-columns:minmax(0,1fr)}
+  .stats{margin-top:0}
+  .top nav{display:none}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{border-left:0;border-top:1px solid var(--rule)}
+  .step:first-child{border-top:0}
+  .dec li,.role{grid-template-columns:minmax(0,1fr);gap:4px}
+  .role{gap:12px}
+  .rec li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .rec li > div{grid-column:1 / -1}
+  .tldr{grid-template-columns:minmax(0,1fr);gap:4px}
+  .quick .qb.hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .top,.phbtn,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .case,.ov{box-shadow:none;break-inside:avoid}
+  mark.ph{background:none;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="who" id="who"></div>
+    <nav aria-label="목차"><a href="#claims">역량</a><a href="#work">프로젝트</a><a href="#tools">도구</a><a href="#record">이력</a><a href="#contact">연락처</a></nav>
+    <div class="quick"><button class="qb hide-s" type="button" data-copy-mail>이메일 복사</button><a class="qb solid" id="ghTop" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap" id="foot"></footer>
+<button class="qb phbtn" id="phBtn" type="button" hidden>채울 칸 숨기기</button>
+
+<script>
+/* ============================================================
+   여기 const 내용 만 고치면 됩니다.  [대괄호] 안은 아직 채울 칸이라 노랗게 표시돼요.
+   ============================================================ */
+const 내용 = {
+  이름: '최한수',
+  영문이름: 'Hansu Choi',
+  직무: '데이터 분석가',
+  상태: '2027 신입 지원',
+  한줄소개: '그럴듯한 결과도 한 번 더 의심합니다.',
+  소속: '안양대학교 통계데이터사이언스학과 · 2027.2 졸업 예정',
+  분야: '데이터 분석가 지망 · 공공데이터 분석, 군집분석과 회귀분석 · Python',
+  소개글: '공공 조사 데이터 두 개를 연결해 1인가구의 식생활 문제를 분석했습니다. 결과가 그럴듯해 보여도 표본 구성과 측정 방식을 다시 확인합니다. 데이터 분석가 신입으로 지원합니다.',
+
+  /* 첫 화면 아래 큰 숫자 카드 (두세 개) */
+  숫자: [
+    { 값: '최우수상', 설명: '통계소프트웨어 및 학술 경진대회' },
+    { 값: '4.22 / 4.5', 설명: '전체 평점' }
+  ],
+  이메일: 'chisu0323@gmail.com',
+  깃허브: 'https://github.com/datahansu',
+  수정일: '2026.12',
+
+  /* 자소서에 쓴 핵심 역량 3가지와, 그걸 증명하는 프로젝트 속 장면 */
+  역량: [
+    { 제목: '그럴듯한 결과도 한 번 더 의심합니다', 설명: '식생활 유형마다 영양이 달라 보였습니다. 성별·나이를 통제하자 그 차이가 유의하지 않았습니다. 그래서 결론을 유형 차이에서 아침 결식의 영향으로 바꿨습니다.', 근거: '유형 전체 검정 p값 0.054 → 0.208 (성별·나이 통제 후)', 프로젝트: 1 },
+    { 제목: '출처가 다른 데이터를 하나의 질문으로 엮습니다', 설명: '두 공공 조사는 응답자가 서로 다릅니다. 두 조사에 공통으로 있는 식습관 문항으로 같은 기준의 식생활 유형을 만들어 연결했습니다.', 근거: '두 조사의 유형 구조 일치도(ARI) 0.595 · 반분 재현 일치도 0.985', 프로젝트: 1 },
+    { 제목: '분석을 실행안으로 끝냅니다', 설명: '장보기 습관 4문항에 나이와 저녁 혼밥을 더해 6문항 위험도 점수를 만들었습니다. 사용자는 점수로 자신의 배출 위험 등급을 확인할 수 있습니다.', 근거: '위험도 높음 등급 56.4%, 낮음 등급 10.2%가 하루 500g 이상 배출', 프로젝트: 1 }
+  ],
+
+  /* 프로젝트마다 산업을 적으면 아이콘이 바뀌어요: '게임' '식품·헬스케어' '유통·커머스' 'IT·플랫폼' '금융' '공공' '기본' */
+  프로젝트: [
+    {
+      산업: '식품·헬스케어',
+      구분: '캡스톤디자인 · 최우수상', 기간: '2026.10 – 2026.12', 팀: '4인 팀',
+      제목: 'Fresh Fit · 1인가구 식생활과 음식물쓰레기',
+      결론: '1인가구는 6개 식생활 유형으로 나뉘었습니다. 영양과 음식물쓰레기의 차이를 만든 것은 유형이 아니라 아침 결식과 장보기 습관이었습니다.',
+      문제: '1인가구가 장을 볼 때 무엇을 얼마나 살지 정하도록 돕는 분석입니다. 영양 부족과 음식물쓰레기를 함께 줄이는 것이 목표입니다.',
+      자료: '식품소비행태조사 1인가구 1,030명(변수 64개), 국민건강영양조사 19~79세 1인가구 920명(변수 38개). 출처: 식품소비행태조사, 2025. 한국농촌경제연구원 / 국민건강영양조사, 2024. 질병관리청',
+      방법: '결측·이상치를 처리하고 가구 가중치를 적용했습니다. Gower 거리와 k-메도이드로 군집분석을 했습니다. 복합표본 회귀와 랜덤포레스트로 영양과 음식물쓰레기를 분석했습니다.',
+      결과숫자: 'AUC 0.750',
+      /* 그림: 이 HTML과 같은 폴더에 둔 이미지 파일 이름 (비우면 안 나옴) */
+      그림: 'freshfit_importance.png',
+      그림설명: '랜덤포레스트 변수 중요도. 상위 4개가 모두 장보기 습관입니다.',
+      결과: '하루 500g 이상 배출 예측 AUC가 식습관만 쓴 로지스틱 회귀 0.592에서 장보기 습관을 더한 랜덤포레스트 0.750으로 0.158 올랐습니다.',
+      판단: [
+        { 결정: 'k-메도이드 + Gower 거리', 이유: '군집 변수가 모두 범주형이라 평균이 아닌 실제 응답자를 중심으로 묶음' },
+        { 결정: '군집 수 6개', 이유: '미리 정한 기준(2~6개, 가장 작은 유형 5% 이상) 안에서 실루엣 계수가 가장 큼(0.757)' },
+        { 결정: '가구 가중치 적용', 이유: '개인 가중치 합 901만이 전국 1인가구 804.5만을 넘어, 가구 가중치(740만)를 채택' },
+        { 결정: '점심혼밥 변수 제외', 이유: '넣으면 두 조사의 유형 일치도(ARI)가 0.595에서 0.370으로 떨어짐' },
+        { 결정: '유형 모형과 식습관 모형 분리', 이유: '유형이 식습관 3개로 만든 변수라 함께 넣으면 다중공선성이 생김' }
+      ],
+      한계: [
+        '두 조사는 응답자가 달라 유형 평균으로 간접 연결했습니다(두 조사 유형 일치도 ARI 0.595).',
+        '한 시점에 조사한 자료라 원인이 아닌 관련성만 말할 수 있습니다.',
+        '두 조사의 연도가 다릅니다(2024년, 2025년).',
+        '위험도 점수의 기준값은 분석자가 정했습니다. 실제 사용자로 다시 검증해야 합니다.'
+      ],
+      역할: '4인 팀에서 데이터 분석을 맡았습니다. 원자료 이용 신청과 변수 선정을 했습니다. 전처리부터 위험도 점수 설계까지 분석 전체를 수행했습니다. 보고서 대부분을 작성했습니다. 발표 대본 일부를 쓰고 질의응답을 맡았습니다.',
+      기여도: '',
+      링크: { 코드: 'https://github.com/datahansu/freshfit', 보고서: 'https://github.com/datahansu/freshfit/blob/main/FreshFit_report.pdf', 발표: 'https://github.com/datahansu/freshfit/blob/main/FreshFit_slides.pdf' }
+    }
+  ],
+
+  /* 묶음별 도구. 쓴곳: 몇 번 프로젝트에서 썼는지 (비우면 표시 안 함) */
+  도구: [
+    { 묶음: '언어', 항목: [
+      { 이름: 'Python', 설명: '분석 전체', 쓴곳: [1] },
+      { 이름: 'R', 설명: '전공 수업', 쓴곳: [] }
+    ]},
+    { 묶음: '분석 방법', 항목: [
+      { 이름: '군집분석', 설명: 'Gower 거리 + k-메도이드', 쓴곳: [1] },
+      { 이름: '회귀분석', 설명: '복합표본 선형·로지스틱 회귀', 쓴곳: [1] },
+      { 이름: '랜덤포레스트', 설명: '순열 중요도로 변수 비교', 쓴곳: [1] },
+      { 이름: '교차검증', 설명: '5겹 교차검증 AUC', 쓴곳: [1] }
+    ]},
+    { 묶음: '도구', 항목: [
+      { 이름: 'pandas · matplotlib', 설명: '데이터 정제·결합, 그래프', 쓴곳: [1] },
+      { 이름: 'statsmodels · scikit-learn', 설명: '회귀분석, 랜덤포레스트', 쓴곳: [1] },
+      { 이름: 'VS Code', 설명: '분석 코드 작성', 쓴곳: [1] },
+      { 이름: 'Jupyter · Colab', 설명: '전공 수업', 쓴곳: [] },
+      { 이름: 'SPSS · Minitab', 설명: '전공 수업', 쓴곳: [] }
+    ]}
+  ],
+
+  이력: [
+    { 기간: '2027.2 졸업 예정', 종류: '학력', 제목: '통계데이터사이언스학과 학사', 기관: '안양대학교', 설명: '' },
+    { 기간: '2026.12.03', 종류: '수상', 제목: '통계소프트웨어 및 학술 경진대회 최우수상', 기관: '안양대학교 데이터과학연구소', 설명: 'Fresh Fit 프로젝트' }
+  ],
+
+  /* 면접에서 더 이야기하고 싶은 주제 — 질문을 유도합니다 */
+  이야기: [
+    '응답자가 다른 두 조사를 공통 유형으로 연결하면서 포기한 것',
+    '유형 차이가 성별·나이 때문이라는 것을 확인한 과정',
+    '위험도 점수를 실제 사용자 데이터로 검증하는 방법'
+  ]
+};
+
+/* ============ 아래는 화면을 그리는 코드라 고치지 않아도 됩니다 ============ */
+(function(){
+  var c=내용;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function f(s){return esc(s).replace(/\[([^\]]*)\]/g,'<mark class="ph">$1</mark>')}
+  function plain(s){return String(s||'').replace(/[\[\]]/g,'')}
+  function blank(s){return !String(s||'').trim()}
+  function url(u){u=plain(u).trim();if(!u)return '';return /^https?:\/\//.test(u)?u:'https://'+u}
+  function pad(n){return (n<10?'0':'')+n}
+  function btn(label,u,solid){u=url(u);return u?'<a class="qb'+(solid?' solid':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+label+' ↗</a>':''}
+  var IND={
+    '게임':{k:'game',라벨:'게임',ic:'<path d="M6.5 8.5h11a4 4 0 0 1 3.9 4.8l-.8 3.6a2.2 2.2 0 0 1-3.8 1l-2-2.4h-5.6l-2 2.4a2.2 2.2 0 0 1-3.8-1l-.8-3.6a4 4 0 0 1 3.9-4.8z"/><path d="M8 11.5v3.5M6.25 13.25h3.5"/><circle cx="15.5" cy="12.3" r=".9"/><circle cx="17.7" cy="14.5" r=".9"/>'},
+    '식품·헬스케어':{k:'food',라벨:'식품 · 헬스케어',ic:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M12.5 11.5c.3-3.6 2.4-5.9 6.5-6.6-.3 3.7-2.5 6-6.5 6.6z"/><path d="M8.5 11.5c-.2-2-1.2-3.4-3.2-4"/>'},
+    '유통·커머스':{k:'retail',라벨:'유통 · 커머스',ic:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>'},
+    'IT·플랫폼':{k:'it',라벨:'IT · 플랫폼',ic:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7.5 8.5l2 1.5-2 1.5M11.5 11.5h4"/>'},
+    '금융':{k:'fin',라벨:'금융',ic:'<path d="M4 20h16"/><path d="M5 15l4-4 3 3 6.5-7"/><path d="M14.5 7h4v4"/>'},
+    '공공':{k:'public',라벨:'공공',ic:'<path d="M3 20h18M5.5 20v-9M18.5 20v-9M9.5 20v-6M14.5 20v-6"/><path d="M2.5 10.5 12 4.5l9.5 6z"/>'},
+    '기본':{k:'base',라벨:'데이터 분석',ic:'<path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/>'}
+  };
+  function ind(p){return IND[String(p.산업||'').trim()]||IND['기본']}
+  function icon(p,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ind(p).ic+'</svg>'}
+
+  document.title=plain(c.이름)+' · '+plain(c.직무)+' 포트폴리오';
+  document.getElementById('who').innerHTML=f(c.이름)+'<span>'+f(c.직무)+' · '+f(c.상태)+'</span>';
+  var gh=url(c.깃허브);document.getElementById('ghTop').href=gh||'https://github.com/';
+
+  var h='';
+  /* 1. 소개 + 프로젝트 한눈에 */
+  h+='<section class="hero" aria-label="소개"><div>'+
+     '<div class="eye"><i></i>'+(c.소속?f(c.소속):f(c.직무)+' · '+f(c.상태))+'</div>'+
+     '<h1 class="name">'+f(c.이름)+'</h1><p class="en">'+f(c.영문이름)+'</p>'+
+     '<p class="motto">'+f(c.한줄소개)+'</p>'+
+     (c.분야?'<p class="field">'+f(c.분야)+'</p>':'')+(c.소개글?'<p class="intro">'+f(c.소개글)+'</p>':'')+
+     ((c.정보||[]).length?'<ul class="facts">'+c.정보.map(function(x){return '<li>'+f(x)+'</li>'}).join('')+'</ul>':'')+
+     '<div class="cta"><a class="qb solid" href="#work">프로젝트 보기</a>'+btn('GitHub',c.깃허브)+'</div></div>'+
+     '<aside class="ov" aria-label="프로젝트 한눈에"><div class="ov-h"><b>프로젝트 한눈에</b><span>'+c.프로젝트.length+'개</span></div><ol>'+
+     c.프로젝트.map(function(p,i){return '<li class="ind ind-'+ind(p).k+'"><a href="#p'+(i+1)+'"><span class="idot">'+icon(p)+'</span><span class="t"><small>'+esc(ind(p).라벨)+' · '+f(p.구분)+'</small><b>'+f(p.제목)+'</b></span><span class="r">'+f(p.결과숫자)+'</span></a></li>'}).join('')+
+     '</ol></aside></section>';
+  if((c.숫자||[]).length) h+='<div class="stats">'+c.숫자.map(function(n){return '<div><b>'+f(n.값)+'</b><span>'+f(n.설명)+'</span></div>'}).join('')+'</div>';
+
+  /* 2. 역량 ↔ 근거 */
+  h+='<section id="claims"><div class="sh"><h2>핵심 역량</h2><span>3</span><p>역량마다 그것을 보여주는 프로젝트 장면을 연결했습니다.</p></div><div class="claims">'+
+     c.역량.map(function(k,i){return '<article class="claim"><span class="no">역량 '+pad(i+1)+'</span><h3>'+f(k.제목)+'</h3><p>'+f(k.설명)+'</p>'+
+       '<a class="ev" href="#p'+k.프로젝트+'"><small>근거 · 프로젝트 '+pad(k.프로젝트)+'</small>'+f(k.근거)+' →</a></article>'}).join('')+'</div></section>';
+
+  /* 3. 프로젝트 */
+  h+='<section id="work"><div class="sh"><h2>프로젝트</h2><span>'+c.프로젝트.length+'</span><p>모든 프로젝트는 결론부터 적었습니다. 자세한 코드는 GitHub에 있습니다.</p></div>'+
+     c.프로젝트.map(function(p,i){
+       var n=parseFloat(plain(p.기여도)),known=!isNaN(n)&&!/\[/.test(p.기여도);
+       return '<article class="case ind ind-'+ind(p).k+'" id="p'+(i+1)+'">'+icon(p,'big-ic')+'<div><div class="case-top"><span class="no">'+pad(i+1)+'</span><span class="ibadge">'+icon(p)+esc(ind(p).라벨)+'</span><span class="tag">'+f(p.구분)+'</span><span>'+f(p.기간)+'</span><span>'+f(p.팀)+'</span></div>'+
+         '<h3>'+f(p.제목)+'</h3></div>'+
+         '<p class="tldr"><b>결론</b><span>'+f(p.결론)+'</span></p>'+
+         (p.그림?'<figure class="fig"><img src="'+esc(plain(p.그림))+'" alt="'+esc(plain(p.그림설명||p.제목))+'" loading="lazy">'+(p.그림설명?'<figcaption>'+f(p.그림설명)+'</figcaption>':'')+'</figure>':'')+
+         '<div class="steps"><div class="step"><i>1 · 문제</i><p>'+f(p.문제)+'</p></div><div class="step"><i>2 · 자료</i><p>'+f(p.자료)+'</p></div><div class="step"><i>3 · 방법</i><p>'+f(p.방법)+'</p></div>'+
+         '<div class="step res"><i>4 · 결과</i><strong>'+f(p.결과숫자)+'</strong><p>'+f(p.결과)+'</p></div></div>'+
+         '<div class="two"><div class="blk"><h4>내가 내린 판단과 이유</h4><ul class="dec">'+(p.판단||[]).map(function(d){return '<li><b>'+f(d.결정)+'</b><span>'+f(d.이유)+'</span></li>'}).join('')+'</ul></div>'+
+         '<div class="blk"><h4>한계와 다음 단계</h4><ul class="lim">'+(p.한계||[]).map(function(x){return '<li>'+f(x)+'</li>'}).join('')+'</ul></div></div>'+
+         '<div class="role"><p><b>내 역할 · </b>'+f(p.역할)+'</p>'+(blank(p.기여도)?'':'<div class="bar"><span>기여도 '+f(p.기여도)+'%</span><span class="tr'+(known?'':' unk')+'"><i style="width:'+(known?Math.max(0,Math.min(100,n)):100)+'%"></i></span></div>')+'</div>'+
+         '<div class="links">'+btn('코드 보기',p.링크&&p.링크.코드,true)+btn('보고서 보기',p.링크&&p.링크.보고서)+btn('발표 자료 보기',p.링크&&p.링크.발표)+'</div></article>';
+     }).join('')+'</section>';
+
+  /* 4. 도구 */
+  function toolRow(t){return '<div class="tool"><b>'+f(t.이름)+'<small>'+f(t.설명)+'</small></b><span class="used" aria-label="사용한 프로젝트">'+(t.쓴곳||[]).map(function(k){return '<a href="#p'+k+'">P'+pad(k)+'</a>'}).join('')+'</span></div>'}
+  var grouped=c.도구.length&&c.도구[0].항목;
+  h+='<section id="tools"><div class="sh"><h2>분석 도구</h2><span>'+c.도구.length+'</span><p>실력 점수 대신, 실제로 쓴 프로젝트를 표시했습니다.</p></div><div class="tools">'+
+     (grouped?c.도구.map(function(g){return '<div class="tg"><h3>'+f(g.묶음)+'</h3>'+g.항목.map(toolRow).join('')+'</div>'}).join(''):c.도구.map(toolRow).join(''))+'</div></section>';
+
+  /* 5. 이력 */
+  h+='<section id="record"><div class="sh"><h2>학력 · 수상 · 활동</h2><span>'+c.이력.length+'</span></div><ol class="rec">'+
+     c.이력.map(function(r){return '<li><time>'+f(r.기간)+'</time><span class="kind">'+f(r.종류)+'</span><div><b>'+f(r.제목)+'</b> <span class="org">'+f(r.기관)+'</span>'+(blank(r.설명)?'':'<p>'+f(r.설명)+'</p>')+'</div></li>'}).join('')+'</ol></section>';
+
+  /* 6. 연락 */
+  h+='<section id="contact"><div class="sh"><h2>연락처</h2></div><div class="contact"><div><p class="mail" id="mailText">'+f(c.이메일)+'</p>'+
+     '<div class="mail-row"><button class="qb solid" type="button" data-copy-mail>이메일 복사</button>'+btn('GitHub',c.깃허브)+'</div></div>'+
+     '<div class="talk"><h4>면접에서 더 이야기하고 싶은 것</h4><ul>'+c.이야기.map(function(x){return '<li>'+f(x)+'</li>'}).join('')+'</ul></div></div></section>';
+  document.getElementById('app').innerHTML=h;
+
+  var chars=document.getElementById('app').textContent.replace(/\s/g,'').length;
+  document.getElementById('foot').innerHTML='<span>'+f(c.이름)+' · '+f(c.영문이름)+'</span><span>읽는 데 약 '+Math.max(1,Math.round(chars/600))+'분 · 마지막 수정 '+f(c.수정일)+'</span>';
+
+  /* 채울 칸 표시 */
+  var left=document.querySelectorAll('mark.ph').length,pb=document.getElementById('phBtn');
+  if(left){pb.hidden=false;pb.textContent='채울 칸 '+left+'개 · 숨기기';
+    pb.addEventListener('click',function(){var on=document.body.classList.toggle('clean');pb.textContent=on?'채울 칸 '+left+'개 · 보이기':'채울 칸 '+left+'개 · 숨기기'})}
+
+  /* 이메일 복사 */
+  function toast(m){var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
+  [].slice.call(document.querySelectorAll('[data-copy-mail]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=plain(c.이메일).trim(),el=document.getElementById('mailText');
+      var fb=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);el.scrollIntoView({block:'center'});toast('주소를 선택했어요. 복사해 주세요')};
+      try{navigator.clipboard.writeText(txt).then(function(){toast('이메일 주소를 복사했어요')},fb)}catch(e){fb()}
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
